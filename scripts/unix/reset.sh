@@ -1,43 +1,28 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+DIR="$(cd -P "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+source "${DIR}/scripts/unix/compose.sh"
 MODE="${1:-reset}"
-IMAGE="crm-demo:latest"
+IMAGE="localhost/crm-demo:latest"
+VOLUMES="${PROJECT}_crm_demo_pg and ${PROJECT}_crm_demo_attachments"
 
-if command -v podman >/dev/null 2>&1; then
-  RUNTIME="podman"
-elif command -v docker >/dev/null 2>&1; then
-  RUNTIME="docker"
-else
-  echo "${MODE}: install Podman Desktop or Docker Desktop first" >&2
-  exit 1
-fi
-
-if "$RUNTIME" compose version >/dev/null 2>&1; then
-  COMPOSE=("$RUNTIME" compose)
-elif command -v docker-compose >/dev/null 2>&1; then
-  COMPOSE=(docker-compose)
-else
-  echo "${MODE}: compose plugin not found" >&2
-  exit 1
-fi
-
+prompt="${MODE}: stop project ${PROJECT} and delete volumes ${VOLUMES}"
 if [ "$MODE" = "purge" ]; then
-  read -r -p "purge: stop containers, wipe all data volumes, and remove ${IMAGE}? [y/N] " confirm
-else
-  read -r -p "reset: stop containers and wipe all data volumes back to /setup? [y/N] " confirm
+  prompt="${prompt} and remove ${IMAGE}"
 fi
+printf '%s? [y/N] ' "$prompt" >&2
+read -r confirm
 
 case "$confirm" in
   y|Y|yes|YES) ;;
   *) echo "${MODE}: cancelled"; exit 0 ;;
 esac
 
-"${COMPOSE[@]}" -f "${DIR}/compose.yml" down -v
+"${COMPOSE[@]}" down -v
 
 if [ "$MODE" = "purge" ]; then
-  if "$RUNTIME" image exists "$IMAGE" >/dev/null 2>&1 || "$RUNTIME" image inspect "$IMAGE" >/dev/null 2>&1; then
+  if "$RUNTIME" image inspect "$IMAGE" >/dev/null 2>&1; then
     "$RUNTIME" rmi "$IMAGE" >/dev/null
     echo "purge: removed ${IMAGE}"
   fi
