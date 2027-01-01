@@ -1,0 +1,6 @@
+Requirements summary
+
+1. Import existing contact list from CSV.
+2. Track open quotes and expected close dates.
+3. Assign follow-up reminders to team members.
+4. Export records as CSV or JSON when needed.
