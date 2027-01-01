@@ -1,7 +1,15 @@
 $ErrorActionPreference = "Stop"
 $Dir = Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path))
+. (Join-Path $PSScriptRoot "compose.ps1")
 $Base = "http://127.0.0.1:8080"
 $AttachDir = Join-Path $Dir ".data\attachments"
+
+$TargetError = "populate: project $Project must have a running app publishing 127.0.0.1:8080"
+$Containers = @(& $Runtime ps -q --filter status=running --filter "label=com.docker.compose.project=$Project" --filter "label=com.docker.compose.service=app")
+if ($LASTEXITCODE -ne 0) { throw $TargetError }
+if ($Containers.Count -ne 1 -or $Containers[0] -cnotmatch "^[0-9a-f]{12,64}$") { throw $TargetError }
+$Endpoint = & $Runtime port $Containers[0] 8080/tcp
+if ($LASTEXITCODE -ne 0 -or "$Endpoint" -cne "127.0.0.1:8080") { throw $TargetError }
 
 try {
     $null = Invoke-WebRequest -UseBasicParsing -Uri "$Base/healthz" -TimeoutSec 3
