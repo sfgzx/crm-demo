@@ -1,6 +1,6 @@
 # CRM Demo
 
-Containerised local demo package for the CRM prototype. Developed under [Shwetambara FOSS Lab](https://github.com/sfossl) by [sfgzx](https://github.com/sfgzx). Source repository: [crm-architecture](https://github.com/sfgzx/crm-architecture) (private).
+Containerised local demo package for the CRM prototype, developed under [Shwetambara FOSS Lab](https://github.com/sfossl) by [Akash Sharma](https://github.com/sfgzx) from the private [crm-architecture](https://github.com/sfgzx/crm-architecture) repository.
 
 No source code, Go toolchain, Node toolchain, or manual PostgreSQL setup is required to run this demo.
 
