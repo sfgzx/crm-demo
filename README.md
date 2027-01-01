@@ -76,9 +76,20 @@ No network access to the private source repository is needed at runtime.
 
 ## Cleanup
 
-- Stop only (keep data): `./demo stop` or `.\demo.ps1 stop`
-- Wipe all data back to `/setup`: `./demo reset` or `.\demo.ps1 reset`
-- Complete uninstall (wipe data + remove image): `./demo purge` or `.\demo.ps1 purge`, then delete this folder.
+| Level | Command | Removes | Keeps |
+| :--- | :--- | :--- | :--- |
+| Stop | `./demo stop` or `.\demo.ps1 stop` | Running containers and network | Database data, attachments, both images, demo folder |
+| Reset | `./demo reset` or `.\demo.ps1 reset` | Containers, network, database volume, attachments volume | Both images, demo folder (next `run` starts fresh at `/setup`) |
+| Purge | `./demo purge` or `.\demo.ps1 purge` | Containers, network, both volumes, `localhost/crm-demo:latest` | Cached `docker.io/library/postgres:17-alpine` base image, demo folder |
+| Zero trace | Run `purge`, remove the base image, then delete this folder | Everything listed above plus `docker.io/library/postgres:17-alpine` and downloaded files | Nothing from this demo |
+
+Remove the cached PostgreSQL base image only if no other local project uses it:
+
+```bash
+podman rmi docker.io/library/postgres:17-alpine
+```
+
+Substitute `docker` for `podman` on Docker installations.
 
 ## Integrity Check
 
