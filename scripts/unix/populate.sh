@@ -1,9 +1,19 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+DIR="$(cd -P "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+source "${DIR}/scripts/unix/compose.sh"
 URL="http://127.0.0.1:8080"
 ATTACH_DIR="${DIR}/.data/attachments"
+
+if ! container=$("$RUNTIME" ps -q --filter status=running \
+     --filter "label=com.docker.compose.project=${PROJECT}" --filter label=com.docker.compose.service=app) ||
+   [[ ! "$container" =~ ^[0-9a-f]{12,64}$ ]] ||
+   ! endpoint=$("$RUNTIME" port "$container" 8080/tcp) ||
+   [[ "$endpoint" != 127.0.0.1:8080 ]]; then
+  echo "populate: project ${PROJECT} must have a running app publishing 127.0.0.1:8080" >&2
+  exit 1
+fi
 
 if ! curl -fsS "${URL}/healthz" >/dev/null 2>&1; then
   echo "populate: server not running (run ./demo run)" >&2
