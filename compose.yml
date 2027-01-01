@@ -15,7 +15,8 @@ services:
       retries: 20
 
   app:
-    image: crm-demo:latest
+    image: localhost/crm-demo:latest
+    pull_policy: never
     restart: unless-stopped
     depends_on:
       db:
