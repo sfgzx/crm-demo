@@ -1,0 +1,143 @@
+SHWETAMBARA RESTRICTED SOURCE-AVAILABLE LICENCE
+
+Status: Provisional instrument pending publication of the Shwetambara
+Licence Family.
+Copyright (c) 2026-2027 Shwetambara FOSS Lab. All rights reserved.
+
+1. DEFINITIONS
+
+"Organisation" means Shwetambara FOSS Lab, including its duly
+authorised management and designated administrators.
+
+"Repository" means the repository containing this licence file,
+including every branch, tag, release, archive, and mirror.
+
+"Work" means all original source code, scripts, migrations,
+configuration templates, documentation, research notes, architecture
+blueprints, diagrams, and original design implementations contained in
+the Repository.
+
+"Authorised Member" means an active member of the Organisation acting
+strictly within the scope of work authorised by the Organisation.
+
+"Written Approval" means explicit prior permission issued in writing
+by the Organisation's authorised management specifying the permitted
+scope, territory, duration, and conditions.
+
+2. RULES OF INTERPRETATION
+
+In this licence, unless the context requires otherwise:
+(a) headings are for convenience only and do not affect interpretation;
+(b) singular words include the plural and vice versa;
+(c) "including" means "including without limitation"; and
+(d) references to legislation include subsequent amendments and
+    re-enactments.
+
+3. OWNERSHIP AND RESERVATION OF RIGHTS
+
+All right, title, and interest in the Work (including copyright under
+the Copyright Act, 1957 of India and applicable international copyright
+conventions) remain solely with the Organisation. Nothing in this
+licence transfers ownership of the Work or grants any implied patent,
+trademark, design, or copyright licence.
+
+This licence is source-available and proprietary. It is not an
+open-source licence. Public visibility, hosting on a code platform, or
+access granted for inspection or auditing does not alter or waive any
+restriction in this licence.
+
+4. PERMITTED ACCESS
+
+Subject to compliance with this licence, any person may:
+(a) read, inspect, and audit the Work directly for evaluation,
+    verification, or personal learning; and
+(b) reference findings, observations, or concepts from the research
+    and documentation, provided accurate attribution is given to the
+    Organisation.
+
+5. PROHIBITED USES
+
+Except as expressly authorised under Clause 6, no person or entity may:
+(a) copy, reproduce, clone for reuse, modify, adapt, translate, or
+    create derivative works from the Work;
+(b) distribute, publish, mirror, sell, rent, lease, sublicense, or
+    otherwise make the Work or any derivative available to any third
+    party;
+(c) deploy, host, compile, integrate, or operate the Work (in whole or
+    in part) for personal, internal, academic, or commercial use; or
+(d) scrape, harvest, index, ingest, or use any portion of the Work
+    (including source code, architecture blueprints, design files, or
+    research material) to train, fine-tune, evaluate, or
+    prompt-augment any artificial intelligence, machine learning, or
+    automated code-generation model.
+
+6. AUTHORISED EXCEPTIONS
+
+The restrictions in Clause 5 do not apply to:
+(a) Authorised Members accessing, modifying, or using the Work
+    strictly for authorised Organisation activities; or
+(b) any person or entity holding prior Written Approval, strictly
+    within the scope, territory, and duration stated in that Written
+    Approval.
+
+Unless Written Approval expressly states otherwise, any permission
+granted under Clause 6(b) is non-exclusive, non-transferable,
+revocable upon written notice, and limited to the stated scope. No
+permission granted under this licence lapses merely by non-exercise
+within a fixed period where applicable law permits waiver of such
+lapse.
+
+7. ATTRIBUTION
+
+Where reuse, modification, or publication is permitted under Clause 6,
+the authorised party must retain this licence file unchanged and
+provide clear credit stating:
+
+    Based on original work by Shwetambara FOSS Lab.
+
+No party may imply endorsement, sponsorship, or partnership by the
+Organisation without prior Written Approval.
+
+8. THIRD-PARTY MATERIALS
+
+External libraries, dependencies, and upstream packages referenced or
+installed alongside the Repository are excluded from the Work. Those
+materials remain governed exclusively by their respective third-party
+licences.
+
+9. BREACH, TERMINATION, AND SURVIVAL
+
+Any breach of this licence terminates all permissions granted under
+Clause 4 or Clause 6 immediately without notice. Upon termination, the
+breaching party must cease all use of the Work and destroy all
+unauthorised copies in its possession or control. Clauses 3, 5, 7, 10,
+and 11 survive termination.
+
+10. DISCLAIMER OF WARRANTY AND LIMITATION OF LIABILITY
+
+The Work is provided on an "as is" basis, without warranty of any
+kind, express or implied, including merchantability, fitness for a
+particular purpose, or non-infringement. To the maximum extent
+permitted by applicable law, the Organisation is not liable for any
+direct, indirect, incidental, special, exemplary, or consequential
+damages arising from access to, reliance upon, or use of the Work.
+
+11. GOVERNING LAW, JURISDICTION, AND GENERAL PROVISIONS
+
+This licence is governed by the laws of India and applies globally
+wherever the Work is accessed, viewed, stored, or used. Any dispute
+arising under this licence is subject to the jurisdiction of the
+competent courts of India, or any other court of competent
+jurisdiction selected by the Organisation to enforce its rights or
+seek injunctive relief.
+
+If any provision of this licence is held invalid or unenforceable, the
+remaining provisions continue in full force. Failure to enforce any
+provision does not constitute a waiver of that provision or any right
+under this licence.
+
+12. PERMISSIONS AND ENQUIRIES
+
+Requests for Written Approval or licensing exceptions must be
+submitted directly to the authorised management of Shwetambara FOSS
+Lab.
