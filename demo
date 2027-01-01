@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SCRIPTS="${DIR}/scripts/unix"
+
+usage() {
+  cat <<'EOF'
+usage: ./demo <command>
+
+lifecycle:
+  run,      -r    load image if needed and start demo on http://localhost:8080
+  stop,     -x    stop containers and network (keeps data)
+  status,   -s    show running container status
+
+data and cleanup:
+  populate, -p    seed sample demo dataset (empty database only)
+  reset,    -rs   stop containers and wipe all data back to /setup
+  purge,    -pg   stop containers, wipe data, and remove demo image
+
+help:
+  help,     -h    show this help
+EOF
+}
+
+cmd="${1:-}"
+
+case "$cmd" in
+  run|-r)
+    exec "${SCRIPTS}/start.sh"
+    ;;
+  stop|-x)
+    exec "${SCRIPTS}/stop.sh"
+    ;;
+  status|-s)
+    if command -v podman >/dev/null 2>&1; then
+      exec podman compose -f "${DIR}/compose.yml" ps
+    elif command -v docker >/dev/null 2>&1; then
+      exec docker compose -f "${DIR}/compose.yml" ps
+    else
+      echo "status: install Podman Desktop or Docker Desktop first" >&2
+      exit 1
+    fi
+    ;;
+  populate|-p)
+    exec "${SCRIPTS}/populate.sh"
+    ;;
+  reset|-rs)
+    exec "${SCRIPTS}/reset.sh" reset
+    ;;
+  purge|-pg)
+    exec "${SCRIPTS}/reset.sh" purge
+    ;;
+  help|-h|--help|"")
+    usage
+    ;;
+  *)
+    usage >&2
+    exit 1
+    ;;
+esac
