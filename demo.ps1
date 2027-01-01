@@ -30,14 +30,8 @@ switch ($Command) {
         & (Join-Path $Scripts "stop.ps1")
     }
     { $_ -in "status", "-s" } {
-        if (Get-Command podman -ErrorAction SilentlyContinue) {
-            & podman compose -f (Join-Path $Dir "compose.yml") ps
-        } elseif (Get-Command docker -ErrorAction SilentlyContinue) {
-            & docker compose -f (Join-Path $Dir "compose.yml") ps
-        } else {
-            Write-Error "Install Podman Desktop or Docker Desktop first."
-            exit 1
-        }
+        . (Join-Path $Scripts "compose.ps1")
+        Invoke-DemoCompose ps
     }
     { $_ -in "populate", "-p" } {
         & (Join-Path $Scripts "populate.ps1")
