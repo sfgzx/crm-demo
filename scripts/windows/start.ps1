@@ -1,25 +1,9 @@
 $ErrorActionPreference = "Stop"
 $Dir = Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path))
-$Image = "crm-demo:latest"
+. (Join-Path $PSScriptRoot "compose.ps1")
+$Image = "localhost/crm-demo:latest"
 
-if (Get-Command podman -ErrorAction SilentlyContinue) {
-    $Runtime = "podman"
-} elseif (Get-Command docker -ErrorAction SilentlyContinue) {
-    $Runtime = "docker"
-} else {
-    Write-Error "Install Podman Desktop or Docker Desktop first."
-    exit 1
-}
-
-$Exists = $false
-try {
-    & $Runtime image inspect $Image *> $null
-    if ($LASTEXITCODE -eq 0) { $Exists = $true }
-} catch {
-    $Exists = $false
-}
-
-if (-not $Exists) {
+if (-not (Test-DemoImage $Image)) {
     $Candidates = @(
         (Join-Path $Dir "crm-demo-image.tar.gz"),
         (Join-Path $Dir ".out\crm-demo-image.tar.gz"),
@@ -33,9 +17,12 @@ if (-not $Exists) {
     }
     Write-Host "Loading image from $(Split-Path -Leaf $Archive)..."
     & $Runtime load -i $Archive
+    if ($LASTEXITCODE -ne 0) { throw "Image load failed (exit $LASTEXITCODE)." }
+    & $Runtime image inspect $Image *> $null
+    if ($LASTEXITCODE -ne 0) { throw "Archive did not load the expected image $Image." }
 }
 
-& $Runtime compose -f (Join-Path $Dir "compose.yml") up -d
+Invoke-DemoCompose up -d
 
 Write-Host "Waiting for http://localhost:8080/healthz ..."
 for ($i = 0; $i -lt 40; $i++) {
