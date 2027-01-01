@@ -1,0 +1,35 @@
+services:
+  db:
+    image: docker.io/library/postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: crm
+      POSTGRES_USER: crm
+      POSTGRES_PASSWORD: crm_demo_password
+    volumes:
+      - crm_demo_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U crm -d crm"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  app:
+    image: crm-demo:latest
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://crm:crm_demo_password@db:5432/crm?sslmode=disable
+      LISTEN_ADDR: 0.0.0.0:8080
+      ATTACHMENTS_DIR: /data/attachments
+      WEB_DIR: /app/web
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - crm_demo_attachments:/data/attachments
+
+volumes:
+  crm_demo_pg:
+  crm_demo_attachments:
