@@ -1,40 +1,27 @@
 param([ValidateSet("reset", "purge")][string]$Mode = "reset")
 $ErrorActionPreference = "Stop"
 $Dir = Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path))
-$Image = "crm-demo:latest"
+. (Join-Path $PSScriptRoot "compose.ps1")
+$Image = "localhost/crm-demo:latest"
+$Volumes = "${Project}_crm_demo_pg and ${Project}_crm_demo_attachments"
 
-if (Get-Command podman -ErrorAction SilentlyContinue) {
-    $Runtime = "podman"
-} elseif (Get-Command docker -ErrorAction SilentlyContinue) {
-    $Runtime = "docker"
-} else {
-    Write-Error "Install Podman Desktop or Docker Desktop first."
-    exit 1
-}
-
+$Prompt = "${Mode}: stop project $Project and delete volumes $Volumes"
 if ($Mode -eq "purge") {
-    $Confirm = Read-Host "purge: stop containers, wipe all data volumes, and remove ${Image}? [y/N]"
-} else {
-    $Confirm = Read-Host "reset: stop containers and wipe all data volumes back to /setup? [y/N]"
+    $Prompt += " and remove $Image"
 }
+$Confirm = Read-Host "${Prompt}? [y/N]"
 
 if ($Confirm -notmatch "^(y|yes)$") {
     Write-Host "${Mode}: cancelled"
     exit 0
 }
 
-& $Runtime compose -f (Join-Path $Dir "compose.yml") down -v
+Invoke-DemoCompose down -v
 
 if ($Mode -eq "purge") {
-    $Exists = $false
-    try {
-        & $Runtime image inspect $Image *> $null
-        if ($LASTEXITCODE -eq 0) { $Exists = $true }
-    } catch {
-        $Exists = $false
-    }
-    if ($Exists) {
-        & $Runtime rmi $Image *> $null
+    if (Test-DemoImage $Image) {
+        & $Runtime rmi $Image
+        if ($LASTEXITCODE -ne 0) { throw "Image removal failed (exit $LASTEXITCODE)." }
         Write-Host "purge: removed $Image"
     }
     Write-Host "purge: complete (you may now delete this folder)"
