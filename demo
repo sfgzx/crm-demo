@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+DIR="$(cd -P "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SCRIPTS="${DIR}/scripts/unix"
 
 usage() {
@@ -33,14 +33,8 @@ case "$cmd" in
     exec "${SCRIPTS}/stop.sh"
     ;;
   status|-s)
-    if command -v podman >/dev/null 2>&1; then
-      exec podman compose -f "${DIR}/compose.yml" ps
-    elif command -v docker >/dev/null 2>&1; then
-      exec docker compose -f "${DIR}/compose.yml" ps
-    else
-      echo "status: install Podman Desktop or Docker Desktop first" >&2
-      exit 1
-    fi
+    source "${SCRIPTS}/compose.sh"
+    exec "${COMPOSE[@]}" ps
     ;;
   populate|-p)
     exec "${SCRIPTS}/populate.sh"
