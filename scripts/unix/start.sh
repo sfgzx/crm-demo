@@ -1,28 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-IMAGE="crm-demo:latest"
+DIR="$(cd -P "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+source "${DIR}/scripts/unix/compose.sh"
+IMAGE="localhost/crm-demo:latest"
 
-if command -v podman >/dev/null 2>&1; then
-  RUNTIME="podman"
-elif command -v docker >/dev/null 2>&1; then
-  RUNTIME="docker"
-else
-  echo "start: install Podman Desktop or Docker Desktop first" >&2
-  exit 1
-fi
-
-if "$RUNTIME" compose version >/dev/null 2>&1; then
-  COMPOSE=("$RUNTIME" compose)
-elif command -v docker-compose >/dev/null 2>&1; then
-  COMPOSE=(docker-compose)
-else
-  echo "start: compose plugin not found" >&2
-  exit 1
-fi
-
-if ! "$RUNTIME" image exists "$IMAGE" >/dev/null 2>&1 && ! "$RUNTIME" image inspect "$IMAGE" >/dev/null 2>&1; then
+if ! "$RUNTIME" image inspect "$IMAGE" >/dev/null 2>&1; then
   ARCHIVE=""
   for candidate in "${DIR}/crm-demo-image.tar.gz" "${DIR}/.out/crm-demo-image.tar.gz" "${DIR}/crm-demo-image.tar" "${DIR}/.out/crm-demo-image.tar"; do
     if [ -f "$candidate" ]; then
@@ -34,15 +17,19 @@ if ! "$RUNTIME" image exists "$IMAGE" >/dev/null 2>&1 && ! "$RUNTIME" image insp
     echo "start: missing crm-demo-image.tar.gz (download it from Releases into this folder)" >&2
     exit 1
   fi
-  echo "start: loading image from $(basename "$ARCHIVE")"
+  echo "start: loading image from ${ARCHIVE##*/}"
   if [[ "$ARCHIVE" == *.gz ]]; then
     gzip -dc "$ARCHIVE" | "$RUNTIME" load
   else
     "$RUNTIME" load -i "$ARCHIVE"
   fi
+  if ! "$RUNTIME" image inspect "$IMAGE" >/dev/null 2>&1; then
+    echo "start: archive did not load the expected image ${IMAGE}" >&2
+    exit 1
+  fi
 fi
 
-"${COMPOSE[@]}" -f "${DIR}/compose.yml" up -d
+"${COMPOSE[@]}" up -d
 
 echo "start: waiting for http://localhost:8080/healthz"
 for _ in $(seq 1 40); do
@@ -54,5 +41,5 @@ for _ in $(seq 1 40); do
 done
 
 echo "start: timed out waiting for server" >&2
-"${COMPOSE[@]}" -f "${DIR}/compose.yml" logs --tail 20 >&2 || true
+"${COMPOSE[@]}" logs --tail 20 >&2 || true
 exit 1
